@@ -148,19 +148,20 @@ else:
      for nom_eleve, infos in st.session_state.eleve.items():
          nom_affichage = infos.get("Nom", nom_eleve).strip()
          prenoms = infos.get("Prénoms", "").strip()
+         nom_complet = nom_affichage + " " + prenoms
          if prenoms and prenoms.lower() not in nom_affichage.lower():
             new_affichage = f"{nom_affichage} {prenoms}"
          
-            with st.expander(f"👤 {new_affichage}"): 
-                 st.markdown(f"<span style='color:grey'>**-Nom:**</span>  {nom_affichage}", unsafe_allow_html=True)
-                 for k, val in infos.items():
-                     st.markdown(f"<span style='color:grey'>**-{k}:**</span> {val}", unsafe_allow_html=True)
+         with st.expander(f"👤 {nom_complet}"): 
+              st.markdown(f"<span style='color:grey'>**-Nom:**</span>  {nom_affichage}", unsafe_allow_html=True)
+              for k, val in infos.items():
+                  st.markdown(f"<span style='color:grey'>**-{k}:**</span> {val}", unsafe_allow_html=True)
 
 
-                 if st.button(f"🚮 Supprimer", key=f"del2_{nom_eleve}"):
-                    del st.session_state.eleve[nom_eleve]
-                    sauvegarder()
-                    st.rerun()
+              if st.button(f"🚮 Supprimer", key=f"del2_{nom_eleve}"):
+                 del st.session_state.eleve[nom_eleve]
+                 sauvegarder()
+                 st.rerun()
 
 
    

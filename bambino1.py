@@ -151,10 +151,10 @@ else:
          if prenoms and prenoms.lower() not in nom_affichage.lower():
             new_affichage = f"{nom_affichage} {prenoms}"
          
-         with st.expander(f"👤 {new_affichage}"): 
-              st.markdown(f"<span style='color:grey'>**-Nom:**</span>  {nom_affichage}", unsafe_allow_html=True)
-              for k, val in infos.items():
-                  st.markdown(f"<span style='color:grey'>**-{k}:**</span> {val}", unsafe_allow_html=True)
+            with st.expander(f"👤 {new_affichage}"): 
+                 st.markdown(f"<span style='color:grey'>**-Nom:**</span>  {nom_affichage}", unsafe_allow_html=True)
+                for k, val in infos.items():
+                    st.markdown(f"<span style='color:grey'>**-{k}:**</span> {val}", unsafe_allow_html=True)
 
 
               if st.button(f"🚮 Supprimer", key=f"del2_{nom_eleve}"):

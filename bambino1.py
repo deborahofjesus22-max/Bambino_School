@@ -36,7 +36,7 @@ def get_sheet():
 
 sheet = get_sheet()
 
-COLUMNS = ["Nom", "Prénoms", "Date et lieu de naissance", "Fils/Fille de", "Et de", "Classe", "Année scolaire", "Immatricule"]
+COLUMNS = ["Nom", "Prénoms", "Date et lieu de naissance", "Fils/Fille de", "Et de", "Immatricule", "Année d'entrée au Bambino", "Classe d'entrée au Bambino"]
 
 def charger():
     try:
@@ -145,12 +145,14 @@ if recherche:
 else:
      st.header(f"📋 Tous les élèves ({len(st.session_state.eleve)})")
 
-     for nom_eleve, infos in st.session_state.eleve.items(): 
-         new_name = nom_eleve + " " + infos.get("Prénoms", "")
-
-         with st.expander(f"👤 {new_name.strip()}"):
-              st.markdown(f"<span style='color:grey'>**-Nom:**</span>  {nom_eleve}", unsafe_allow_html=True)
-
+     for nom_eleve, infos in st.session_state.eleve.items():
+         nom_affichage = infos.get("Nom", now_eleve).strip()
+         prenoms = infos.get("Prénoms", "").strip()
+         if prenoms and prenoms.lower() not in now_affichage.lower():
+            new_affichage = f"{nom_affichage} {prenoms}"
+         
+         with st.expander(f"👤 {new_affichage}"): 
+              st.markdown(f"<span style='color:grey'>**-Nom:**</span>  {nom_affichage}", unsafe_allow_html=True)
               for k, val in infos.items():
                   st.markdown(f"<span style='color:grey'>**-{k}:**</span> {val}", unsafe_allow_html=True)
 

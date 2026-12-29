@@ -32,7 +32,7 @@ def get_sheet():
     creds_dict = dict(st.secrets["gcp_service_account"])
     creds = ServiceAccountCredentials.from_json_keyfile_dict(creds_dict, scope)
     client = gspread.authorize(creds)
-    return client.open("Bambino_School").sheet1
+    return client.open("Bambino").sheet1
 
 sheet = get_sheet()
 

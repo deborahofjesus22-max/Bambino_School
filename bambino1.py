@@ -154,7 +154,7 @@ else:
          else:
              nom_complet = nom if nom else nom_eleve
          
-         with st.expander(f"👤 {nom_complet}"): 
+         with st.expander(f"👤 {nom_eleve}"): 
               st.markdown(f"<span style='color:grey'>**-Nom:**</span>  {nom}", unsafe_allow_html=True)
               for k, val in infos.items():
                   st.markdown(f"<span style='color:grey'>**-{k}:**</span> {val}", unsafe_allow_html=True)

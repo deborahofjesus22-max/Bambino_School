@@ -1,5 +1,6 @@
 import streamlit as st
 from oauth2client.service_account import ServiceAccountCredentials
+import gspread
 import base64
 
 #==================================ARRIERE-PLAN=====================================
@@ -28,9 +29,10 @@ st.header("📚 L'INFORMATION DES ELEVES")
 @st.cache_resource
 def get_sheet():
     scope = ["https://spreadsheets.google.com/feeds", "https://www.googleapis.com/auth/drive"]
-    creds = ServiceAccountCredentials.from_json_keyfile_dict(st.secrets["gcp_service_account"], scope)
+    creds_dict = dict(st.secrets["gcp_service_account"])
+    creds = ServiceAccountCredentials.from_json_keyfile_dict(creds_dict, scope)
     client = gspread.authorize(creds)
-    return client.open("Bambino").sheet1
+    return client.open("Bambino_School").sheet1
 
 sheet = get_sheet()
 

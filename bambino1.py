@@ -146,7 +146,7 @@ else:
      st.header(f"📋 Tous les élèves ({len(st.session_state.eleve)})")
 
      for nom_eleve, infos in st.session_state.eleve.items():
-         nom_affichage = infos.get("Nom", now_eleve).strip()
+         nom_affichage = infos.get("Nom", nom_eleve).strip()
          prenoms = infos.get("Prénoms", "").strip()
          if prenoms and prenoms.lower() not in now_affichage.lower():
             new_affichage = f"{nom_affichage} {prenoms}"

@@ -118,7 +118,7 @@ st.header("🔍 Rechercher un élève")
 recherche = st.text_input("Veuillez entrer le nom ou le prénom de l'élève à chercher...").lower()
 
 if recherche:
-   for n, infos in st.session_state.eleve.item():
+   for n, infos in st.session_state.eleve.items():
        if recherche.lower() in n.lower():
           st.success(n.strip())
           st.markdown(f"<span style='color:grey'>**-Nom:**</span>  {infos.get('Nom', '')}", unsafe_allow_html=True)

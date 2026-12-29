@@ -153,14 +153,14 @@ else:
          
             with st.expander(f"👤 {new_affichage}"): 
                  st.markdown(f"<span style='color:grey'>**-Nom:**</span>  {nom_affichage}", unsafe_allow_html=True)
-                for k, val in infos.items():
-                    st.markdown(f"<span style='color:grey'>**-{k}:**</span> {val}", unsafe_allow_html=True)
+                 for k, val in infos.items():
+                     st.markdown(f"<span style='color:grey'>**-{k}:**</span> {val}", unsafe_allow_html=True)
 
 
-              if st.button(f"🚮 Supprimer", key=f"del2_{nom_eleve}"):
-                 del st.session_state.eleve[nom_eleve]
-                 sauvegarder()
-                 st.rerun()
+                 if st.button(f"🚮 Supprimer", key=f"del2_{nom_eleve}"):
+                    del st.session_state.eleve[nom_eleve]
+                    sauvegarder()
+                    st.rerun()
 
 
    

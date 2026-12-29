@@ -146,14 +146,14 @@ else:
      st.header(f"📋 Tous les élèves ({len(st.session_state.eleve)})")
 
      for nom_eleve, infos in st.session_state.eleve.items():
-         nom_affichage = nom_eleve.keys().strip()
+         nom = infos.get("Nom", "").strip()
          prenoms = infos.get("Prénoms", "").strip()
-         nom_complet = nom_affichage + " " + prenoms
-         if prenoms and prenoms.lower() not in nom_affichage.lower():
-            new_affichage = f"{nom_affichage} {prenoms}"
+         nom_complet = nom + " " + prenoms
+         if prenoms and prenoms.lower() not in nom.lower():
+            new_affichage = f"{nom} {prenoms}"
          
          with st.expander(f"👤 {nom_complet}"): 
-              st.markdown(f"<span style='color:grey'>**-Nom:**</span>  {nom_affichage}", unsafe_allow_html=True)
+              st.markdown(f"<span style='color:grey'>**-Nom:**</span>  {nom}", unsafe_allow_html=True)
               for k, val in infos.items():
                   st.markdown(f"<span style='color:grey'>**-{k}:**</span> {val}", unsafe_allow_html=True)
 

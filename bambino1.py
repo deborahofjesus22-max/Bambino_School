@@ -137,7 +137,7 @@ if recherche:
           if st.button(f"🚮 Supprimer", key=f"del_{nom_trouves}"):
              del st.session_state.eleve[nom_trouves]
              sauvegarder()
-             st.success(f"{nom_trouves} supprimé de la liste!")
+             st.success(f"{nom_trouves} a été supprimé(e) de la liste!")
              
    else:
         st.error("Aucun élève trouvé")
@@ -146,14 +146,8 @@ else:
      st.header(f"📋 Tous les élèves ({len(st.session_state.eleve)})")
 
      for nom_eleve, infos in st.session_state.eleve.items():
-         nom = infos.get("Nom", "").strip()
          prenoms = infos.get("Prénoms", "").strip()
-         
-         if prenoms and prenoms.lower() not in nom.lower():
-            nom_complet = f"{nom} {prenoms}"
-         else:
-             nom_complet = nom if nom else nom_eleve
-         
+         nom_complet = nom_eleve + " " + prenoms
          with st.expander(f"👤 {nom_complet}"): 
               st.markdown(f"<span style='color:grey'>**-Nom:**</span>  {nom_eleve}", unsafe_allow_html=True)
               for k, val in infos.items():

@@ -148,9 +148,11 @@ else:
      for nom_eleve, infos in st.session_state.eleve.items():
          nom = infos.get("Nom", "").strip()
          prenoms = infos.get("Prénoms", "").strip()
-         nom_complet = nom + " " + prenoms
+         
          if prenoms and prenoms.lower() not in nom.lower():
-            new_affichage = f"{nom} {prenoms}"
+            nom_complet = f"{nom} {prenoms}"
+         else:
+             nom_complet = nom if nom else nom_eleve
          
          with st.expander(f"👤 {nom_complet}"): 
               st.markdown(f"<span style='color:grey'>**-Nom:**</span>  {nom}", unsafe_allow_html=True)

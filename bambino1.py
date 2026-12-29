@@ -148,7 +148,7 @@ else:
      for nom_eleve, infos in st.session_state.eleve.items():
          nom_affichage = infos.get("Nom", nom_eleve).strip()
          prenoms = infos.get("Prénoms", "").strip()
-         if prenoms and prenoms.lower() not in now_affichage.lower():
+         if prenoms and prenoms.lower() not in nom_affichage.lower():
             new_affichage = f"{nom_affichage} {prenoms}"
          
          with st.expander(f"👤 {new_affichage}"): 

@@ -118,19 +118,20 @@ st.header("🔍 Rechercher un élève")
 recherche = st.text_input("Veuillez entrer le nom ou le prénom de l'élève à chercher...").lower()
 
 if recherche:
-   for n, infos in st.session_state.eleve.items():
-       if recherche.lower() in n.lower():
-          st.success(n.strip())
-          st.markdown(f"<span style='color:grey'>**-Nom:**</span>  {infos.get('Nom', '')}", unsafe_allow_html=True)
-       for key, val in infos.items():
-           st.markdown(f"<span style='color:grey'>**-{key}:**</span> {val}", unsafe_allow_html=True)
+    trouve = False
+    for n, infos in st.session_state.eleve.items():
+        if recherche.lower() in n.lower():
+            trouve = True
+            st.success(n.strip())
+            st.markdown(f"<span style='color:grey'>**-Nom:**</span>  {infos.get('Nom', '')}", unsafe_allow_html=True)
+            for key, val in infos.items():
+                st.markdown(f"<span style='color:grey'>**-{key}:**</span> {val}", unsafe_allow_html=True)
 
-       if st.button(f"🚮 Supprimer", key=f"del_{n}"):
-          del st.session_state.eleve[n]
-          sauvegarder()
-          st.success(f"{n} a été supprimé(e) de la liste!")
-             
-   else:
+            if st.button(f"🚮 Supprimer", key=f"del_{n}"):
+                del st.session_state.eleve[n]
+                sauvegarder()
+                st.success(f"{n} a été supprimé(e) de la liste!")
+    if not trouve:      
         st.error("Aucun élève trouvé")
 
 else:

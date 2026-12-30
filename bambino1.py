@@ -113,7 +113,7 @@ with st.form("ajout", clear_on_submit=True):
 
 #======================================CHERCHER UN ELEVE====================================================
 
-st.header("🔍 Rechercher du de un élève")
+st.header("🔍 Rechercher un élève")
 recherche = st.text_input("Veuillez entrer le nom ou le prénom de l'élève à chercher...").lower()
 if recherche:
     trouve = False

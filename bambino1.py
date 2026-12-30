@@ -125,10 +125,10 @@ if recherche:
        for key, val in infos.items():
            st.markdown(f"<span style='color:grey'>**-{key}:**</span> {val}", unsafe_allow_html=True)
 
-       if st.button(f"🚮 Supprimer", key=f"del_{nom_trouves}"):
-          del st.session_state.eleve[nom_trouves]
+       if st.button(f"🚮 Supprimer", key=f"del_{n}"):
+          del st.session_state.eleve[n]
           sauvegarder()
-          st.success(f"{nom_trouves} a été supprimé(e) de la liste!")
+          st.success(f"{n} a été supprimé(e) de la liste!")
              
    else:
         st.error("Aucun élève trouvé")

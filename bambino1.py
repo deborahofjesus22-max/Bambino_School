@@ -114,9 +114,7 @@ with st.form("ajout", clear_on_submit=True):
 #======================================CHERCHER UN ELEVE====================================================
 
 st.header("🔍 Rechercher un élève")
-
 recherche = st.text_input("Veuillez entrer le nom ou le prénom de l'élève à chercher...").lower()
-
 if recherche:
     trouve = False
     for n, infos in st.session_state.eleve.items():
@@ -126,7 +124,6 @@ if recherche:
             st.markdown(f"<span style='color:grey'>**-Nom:**</span>  {infos.get('Nom', '')}", unsafe_allow_html=True)
             for key, val in infos.items():
                 st.markdown(f"<span style='color:grey'>**-{key}:**</span> {val}", unsafe_allow_html=True)
-
             if st.button(f"🚮 Supprimer", key=f"del_{n}"):
                 del st.session_state.eleve[n]
                 sauvegarder()
@@ -140,7 +137,7 @@ else:
      for nom_eleve, infos in st.session_state.eleve.items():
          prenoms = infos.get("Prénoms", "").strip()
          nom_complet = nom_eleve + " " + prenoms
-         with st.expander(f"👤 {nom_complet}"): 
+         with st.expander(f"👤 {nom_eleve}"): 
               st.markdown(f"<span style='color:grey'>**-Nom:**</span>  {nom_eleve}", unsafe_allow_html=True)
               for k, val in infos.items():
                   st.markdown(f"<span style='color:grey'>**-{k}:**</span> {val}", unsafe_allow_html=True)

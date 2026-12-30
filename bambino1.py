@@ -45,9 +45,14 @@ def charger():
         return {}
     eleve = {}
     for row in data:
-        nom = str(row.get("Nom", "")).strip()
-        if nom:
-            eleve[nom] = {k: str(row.get(k, "")) for k in COLUMNS if k != "Nom"}
+        nom_complet = str(row.get("Nom", "")).strip()
+        if nom_complet:
+            infos = {k: str(row.get(k, "")) for k in COLUMNS if k != "Nom"}
+            prenom_val = str(row.get("Prénoms", "")).strip()
+            nom_val = nom_complet.replace(prenom_val, "").strip() if prenom_val else nom_complet
+            infos["Nom"] = nom_val
+            infos["Prénoms"] = prenom_val
+            eleve[nom_complet] = infos
     return eleve
 
 def sauvegarder():
@@ -114,7 +119,7 @@ with st.form("ajout", clear_on_submit=True):
 #======================================CHERCHER UN ELEVE====================================================
 
 st.header("🔍 Rechercher un élève")
-recherche = st.text_input("Veuillez entrer le nom ou le prénom de l'élève à chercher...").lower()
+recherche = st.text_input("Veuillez entrer le nom ou le prénom de l'élève à chercher...").lower().strip()
 if recherche:
     trouve = False
     for n, infos in st.session_state.eleve.items():

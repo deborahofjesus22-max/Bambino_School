@@ -136,7 +136,7 @@ if recherche:
                 del st.session_state.eleve[n]
                 sauvegarder()
                 st.success(f"{n} a été supprimé(e) de la liste!")
-                st.rerun()
+                
     if not trouve:      
         st.error("Aucun élève trouvé")
 

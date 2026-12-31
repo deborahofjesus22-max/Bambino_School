@@ -114,7 +114,7 @@ with st.form("ajout", clear_on_submit=True):
                                                          "Année d'entrée au Bambino" : entree,
                                                          "Classe d'entrée au Bambino" : entree_classe }
                   sauvegarder()
-                  st.success(f"{nom_complet} ajouté ✅!")
+                  st.success(f"{nom_complet} ajouté(e) ✅!")
 
 #======================================CHERCHER UN ELEVE====================================================
 

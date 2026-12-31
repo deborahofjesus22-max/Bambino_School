@@ -127,7 +127,10 @@ if recherche:
             trouve = True
             st.success(n.strip())
             st.markdown(f"<span style='color:grey'>**-Nom:**</span>  {infos.get('Nom', '')}", unsafe_allow_html=True)
+            st.markdown(f"<span style='color:grey'>**-Prénoms:**</span>  {infos.get('Prénoms', ''}", unsafe_allow_html=True)
             for key, val in infos.items():
+                if key in ["Nom", "Prénoms"]:
+                    continue
                 st.markdown(f"<span style='color:grey'>**-{key}:**</span> {val}", unsafe_allow_html=True)
             if st.button(f"🚮 Supprimer", key=f"del_{n}"):
                 del st.session_state.eleve[n]

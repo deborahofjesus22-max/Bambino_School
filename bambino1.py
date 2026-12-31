@@ -141,12 +141,14 @@ else:
 
      for nom_eleve, infos in st.session_state.eleve.items():
          prenoms = infos.get("Prénoms", "").strip()
-         nom_complet = nom_eleve + " " + prenoms
+         nom_val = infos.get("Nom", "").strip()
          with st.expander(f"👤 {nom_eleve}"): 
-              st.markdown(f"<span style='color:grey'>**-Nom:**</span>  {nom_eleve}", unsafe_allow_html=True)
+              st.markdown(f"<span style='color:grey'>**-Nom:**</span>  {nom_val}", unsafe_allow_html=True)
+              st.markdown(f"<span style='color:grey'>**-Prénoms:**</span>  {prenoms}", unsafe_allow_html=True)
               for k, val in infos.items():
+                  if k in ["Nom", "Prénoms"]:
+                      continue
                   st.markdown(f"<span style='color:grey'>**-{k}:**</span> {val}", unsafe_allow_html=True)
-
 
               if st.button(f"🚮 Supprimer", key=f"del2_{nom_eleve}"):
                  del st.session_state.eleve[nom_eleve]

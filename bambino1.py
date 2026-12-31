@@ -122,7 +122,7 @@ st.header("🔍 Rechercher un élève")
 recherche = st.text_input("Veuillez entrer le nom ou le prénom de l'élève à chercher...").lower().strip()
 if recherche:
     trouve = False
-    for n, infos in st.session_state.eleve.items():
+    for n, infos in list(st.session_state.eleve.items()):
         if recherche.lower() in n.lower():
             trouve = True
             st.success(n.strip())
@@ -136,6 +136,7 @@ if recherche:
                 del st.session_state.eleve[n]
                 sauvegarder()
                 st.success(f"{n} a été supprimé(e) de la liste!")
+                st.rerun()
     if not trouve:      
         st.error("Aucun élève trouvé")
 

@@ -5,7 +5,7 @@ import base64
 
 #==================================ARRIERE-PLAN=====================================
 
-with open("bambi.jpeg", "rb") as f:
+with open("bambin.jpeg", "rb") as f:
     encoded = base64.b64encode(f.read()).decode()
 
 st.markdown(

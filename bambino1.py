@@ -74,9 +74,9 @@ with st.form("ajout", clear_on_submit=True):
      
      col1, col2 = st.columns(2)
      with col1:
-          nom = st.text_input("Nom *")
+          nom = st.text_input("Nom *").strip()
      with col2:
-          prenom = st.text_input("Prénoms *")
+          prenom = st.text_input("Prénoms *").strip()
      
      naissance = st.text_input("Date et lieu de naissance (ex: 23 Juin 2000 à Antalaha)")
      
